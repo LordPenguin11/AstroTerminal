@@ -1,0 +1,125 @@
+# AstroTerminal CI
+#
+# Runs on every push and on pull requests targeting `main`.
+#
+# Why `macos-15` and not `macos-14`?
+#   Our SPM manifests pin `swift-tools-version: 6.0` and use
+#   `swiftLanguageMode(.v6)`. Swift 6 requires Xcode 16+, but the
+#   `macos-14` runner ships only Xcode 15.x (max 15.4). The
+#   `macos-15` runner is the lowest currently-supported GitHub runner
+#   that ships Xcode 16, which matches our deployment target
+#   (`MACOSX_DEPLOYMENT_TARGET = 14.0`). When local toolchains catch
+#   up to Swift 6 on macos-14 images, we can downshift.
+#
+# No matrix, no caching yet — keep this minimal until Task 02+ start
+# adding real test targets. We'll layer caching once builds start
+# taking longer than a minute or two.
+
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: Build & test (macOS / Swift 6)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Select an Xcode 16.x toolchain. The `macos-15` runner ships
+      # multiple Xcodes; we use the `xcodes` shipped on the image rather
+      # than hardcoding a patch version that may drift.
+      - name: Select Xcode 16
+        run: sudo xcode-select -s /Applications/Xcode_16.app
+
+      - name: Toolchain info
+        run: |
+          swift --version
+          xcodebuild -version
+
+      # Root build uses the umbrella `AstroTerminalWorkspace` target,
+      # which transitively pulls AstroCore + AstroKit + AstroTerminalUI.
+      - name: swift build (workspace)
+        run: swift build
+
+      # Build each sub-package on its own so a regression in one
+      # package surfaces with a clear failure scope. This is what
+      # contributors run locally per `docs/architecture.md`.
+      - name: swift build (AstroCore)
+        run: swift build --package-path Packages/AstroCore
+
+      - name: swift build (AstroKit)
+        run: swift build --package-path Packages/AstroKit
+
+      - name: swift build (AstroTerminalUI)
+        run: swift build --package-path Packages/AstroTerminalUI
+
+      # `swift test` at the workspace currently has no testTarget
+      # declared and exits non-zero with "no tests found". Tasks 02+
+      # add real test targets per-package; until then we run tests
+      # per-package and tolerate the "no tests" case as success.
+      # Once any sub-package has tests, we can flip these to plain
+      # `swift test --package-path ...`.
+      - name: swift test (AstroCore, tolerant)
+        run: |
+          set +e
+          OUT=$(swift test --package-path Packages/AstroCore 2>&1)
+          STATUS=$?
+          echo "$OUT"
+          if [ $STATUS -ne 0 ] && echo "$OUT" | grep -q "no tests found"; then
+            echo "::notice::AstroCore has no tests yet (expected pre-Task 02)."
+            exit 0
+          fi
+          exit $STATUS
+
+      - name: swift test (AstroKit, tolerant)
+        run: |
+          set +e
+          OUT=$(swift test --package-path Packages/AstroKit 2>&1)
+          STATUS=$?
+          echo "$OUT"
+          if [ $STATUS -ne 0 ] && echo "$OUT" | grep -q "no tests found"; then
+            echo "::notice::AstroKit has no tests yet (expected pre-Task 06)."
+            exit 0
+          fi
+          exit $STATUS
+
+      - name: swift test (AstroTerminalUI, tolerant)
+        run: |
+          set +e
+          OUT=$(swift test --package-path Packages/AstroTerminalUI 2>&1)
+          STATUS=$?
+          echo "$OUT"
+          if [ $STATUS -ne 0 ] && echo "$OUT" | grep -q "no tests found"; then
+            echo "::notice::AstroTerminalUI has no tests yet (expected pre-Task 08)."
+            exit 0
+          fi
+          exit $STATUS
+
+      # Architectural guard: app target must not import AstroCore directly
+      # per CLAUDE.md §2.2 ("Public extension surface is AstroKit only.").
+      - name: Guard — app target must not import AstroCore
+        run: |
+          if grep -rn '^import AstroCore' Apps/ ; then
+            echo "::error::App target may only import AstroKit and AstroTerminalUI (CLAUDE.md §2.2)."
+            exit 1
+          fi
+          echo "App target does not import AstroCore directly."
+
+      # Architectural guard: AstroCore must stay UI-free per CLAUDE.md §2.2.
+      # We grep for actual `import` statements (anchored to line-start so
+      # comments mentioning these modules in docstrings don't trip it).
+      # `! grep` makes "no matches" the success path.
+      - name: Guard — AstroCore stays UI-free
+        run: |
+          if grep -rnE '^[[:space:]]*import[[:space:]]+(SwiftUI|AppKit|SwiftTerm)\b' Packages/AstroCore/Sources; then
+            echo "::error::AstroCore must not import SwiftUI, AppKit, or SwiftTerm. See CLAUDE.md §2.2."
+            exit 1
+          fi
+          echo "AstroCore is UI-free."

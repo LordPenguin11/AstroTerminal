@@ -1,0 +1,627 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B007B6AD2FC5E6B600A76CA6 /* AstroCore in Frameworks */ = {isa = PBXBuildFile; productRef = B007B6AC2FC5E6B600A76CA6 /* AstroCore */; };
+		B007B6B02FC5E6CD00A76CA6 /* AstroKit in Frameworks */ = {isa = PBXBuildFile; productRef = B007B6AF2FC5E6CD00A76CA6 /* AstroKit */; };
+		B007B6B32FC5E6E200A76CA6 /* AstroTerminalUI in Frameworks */ = {isa = PBXBuildFile; productRef = B007B6B22FC5E6E200A76CA6 /* AstroTerminalUI */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B007B67B2FC5E36C00A76CA6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B007B6652FC5E36A00A76CA6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B007B66C2FC5E36A00A76CA6;
+			remoteInfo = AstroTerminal;
+		};
+		B007B6852FC5E36C00A76CA6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B007B6652FC5E36A00A76CA6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B007B66C2FC5E36A00A76CA6;
+			remoteInfo = AstroTerminal;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B007B66D2FC5E36A00A76CA6 /* AstroTerminal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AstroTerminal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B007B67A2FC5E36C00A76CA6 /* AstroTerminalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AstroTerminalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B007B6842FC5E36C00A76CA6 /* AstroTerminalUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AstroTerminalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B007B66F2FC5E36A00A76CA6 /* AstroTerminal */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AstroTerminal;
+			sourceTree = "<group>";
+		};
+		B007B67D2FC5E36C00A76CA6 /* AstroTerminalTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AstroTerminalTests;
+			sourceTree = "<group>";
+		};
+		B007B6872FC5E36C00A76CA6 /* AstroTerminalUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AstroTerminalUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B007B66A2FC5E36A00A76CA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B007B6B32FC5E6E200A76CA6 /* AstroTerminalUI in Frameworks */,
+				B007B6AD2FC5E6B600A76CA6 /* AstroCore in Frameworks */,
+				B007B6B02FC5E6CD00A76CA6 /* AstroKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B007B6772FC5E36C00A76CA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B007B6812FC5E36C00A76CA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B007B6642FC5E36A00A76CA6 = {
+			isa = PBXGroup;
+			children = (
+				B007B66F2FC5E36A00A76CA6 /* AstroTerminal */,
+				B007B67D2FC5E36C00A76CA6 /* AstroTerminalTests */,
+				B007B6872FC5E36C00A76CA6 /* AstroTerminalUITests */,
+				B007B66E2FC5E36A00A76CA6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B007B66E2FC5E36A00A76CA6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B007B66D2FC5E36A00A76CA6 /* AstroTerminal.app */,
+				B007B67A2FC5E36C00A76CA6 /* AstroTerminalTests.xctest */,
+				B007B6842FC5E36C00A76CA6 /* AstroTerminalUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B007B66C2FC5E36A00A76CA6 /* AstroTerminal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B007B68E2FC5E36C00A76CA6 /* Build configuration list for PBXNativeTarget "AstroTerminal" */;
+			buildPhases = (
+				B007B6692FC5E36A00A76CA6 /* Sources */,
+				B007B66A2FC5E36A00A76CA6 /* Frameworks */,
+				B007B66B2FC5E36A00A76CA6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B007B66F2FC5E36A00A76CA6 /* AstroTerminal */,
+			);
+			name = AstroTerminal;
+			packageProductDependencies = (
+				B007B6AC2FC5E6B600A76CA6 /* AstroCore */,
+				B007B6AF2FC5E6CD00A76CA6 /* AstroKit */,
+				B007B6B22FC5E6E200A76CA6 /* AstroTerminalUI */,
+			);
+			productName = AstroTerminal;
+			productReference = B007B66D2FC5E36A00A76CA6 /* AstroTerminal.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B007B6792FC5E36C00A76CA6 /* AstroTerminalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B007B6912FC5E36C00A76CA6 /* Build configuration list for PBXNativeTarget "AstroTerminalTests" */;
+			buildPhases = (
+				B007B6762FC5E36C00A76CA6 /* Sources */,
+				B007B6772FC5E36C00A76CA6 /* Frameworks */,
+				B007B6782FC5E36C00A76CA6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B007B67C2FC5E36C00A76CA6 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B007B67D2FC5E36C00A76CA6 /* AstroTerminalTests */,
+			);
+			name = AstroTerminalTests;
+			packageProductDependencies = (
+			);
+			productName = AstroTerminalTests;
+			productReference = B007B67A2FC5E36C00A76CA6 /* AstroTerminalTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B007B6832FC5E36C00A76CA6 /* AstroTerminalUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B007B6942FC5E36C00A76CA6 /* Build configuration list for PBXNativeTarget "AstroTerminalUITests" */;
+			buildPhases = (
+				B007B6802FC5E36C00A76CA6 /* Sources */,
+				B007B6812FC5E36C00A76CA6 /* Frameworks */,
+				B007B6822FC5E36C00A76CA6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B007B6862FC5E36C00A76CA6 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B007B6872FC5E36C00A76CA6 /* AstroTerminalUITests */,
+			);
+			name = AstroTerminalUITests;
+			packageProductDependencies = (
+			);
+			productName = AstroTerminalUITests;
+			productReference = B007B6842FC5E36C00A76CA6 /* AstroTerminalUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B007B6652FC5E36A00A76CA6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					B007B66C2FC5E36A00A76CA6 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					B007B6792FC5E36C00A76CA6 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = B007B66C2FC5E36A00A76CA6;
+					};
+					B007B6832FC5E36C00A76CA6 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = B007B66C2FC5E36A00A76CA6;
+					};
+				};
+			};
+			buildConfigurationList = B007B6682FC5E36A00A76CA6 /* Build configuration list for PBXProject "AstroTerminal" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B007B6642FC5E36A00A76CA6;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B007B6AB2FC5E6B600A76CA6 /* XCLocalSwiftPackageReference "../../Packages/AstroCore" */,
+				B007B6AE2FC5E6CD00A76CA6 /* XCLocalSwiftPackageReference "../../Packages/AstroKit" */,
+				B007B6B12FC5E6E200A76CA6 /* XCLocalSwiftPackageReference "../../Packages/AstroTerminalUI" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B007B66E2FC5E36A00A76CA6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B007B66C2FC5E36A00A76CA6 /* AstroTerminal */,
+				B007B6792FC5E36C00A76CA6 /* AstroTerminalTests */,
+				B007B6832FC5E36C00A76CA6 /* AstroTerminalUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B007B66B2FC5E36A00A76CA6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B007B6782FC5E36C00A76CA6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B007B6822FC5E36C00A76CA6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B007B6692FC5E36A00A76CA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B007B6762FC5E36C00A76CA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B007B6802FC5E36C00A76CA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B007B67C2FC5E36C00A76CA6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B007B66C2FC5E36A00A76CA6 /* AstroTerminal */;
+			targetProxy = B007B67B2FC5E36C00A76CA6 /* PBXContainerItemProxy */;
+		};
+		B007B6862FC5E36C00A76CA6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B007B66C2FC5E36A00A76CA6 /* AstroTerminal */;
+			targetProxy = B007B6852FC5E36C00A76CA6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B007B68C2FC5E36C00A76CA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = YSG9TZT5YK;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B007B68D2FC5E36C00A76CA6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = YSG9TZT5YK;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		B007B68F2FC5E36C00A76CA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AstroTerminal/AstroTerminal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YSG9TZT5YK;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = craftora.studio.AstroTerminal;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B007B6902FC5E36C00A76CA6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AstroTerminal/AstroTerminal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YSG9TZT5YK;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = craftora.studio.AstroTerminal;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		B007B6922FC5E36C00A76CA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YSG9TZT5YK;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = craftora.studio.AstroTerminalTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AstroTerminal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AstroTerminal";
+			};
+			name = Debug;
+		};
+		B007B6932FC5E36C00A76CA6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YSG9TZT5YK;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = craftora.studio.AstroTerminalTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AstroTerminal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AstroTerminal";
+			};
+			name = Release;
+		};
+		B007B6952FC5E36C00A76CA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YSG9TZT5YK;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = craftora.studio.AstroTerminalUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = AstroTerminal;
+			};
+			name = Debug;
+		};
+		B007B6962FC5E36C00A76CA6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YSG9TZT5YK;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = craftora.studio.AstroTerminalUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = AstroTerminal;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B007B6682FC5E36A00A76CA6 /* Build configuration list for PBXProject "AstroTerminal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B007B68C2FC5E36C00A76CA6 /* Debug */,
+				B007B68D2FC5E36C00A76CA6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B007B68E2FC5E36C00A76CA6 /* Build configuration list for PBXNativeTarget "AstroTerminal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B007B68F2FC5E36C00A76CA6 /* Debug */,
+				B007B6902FC5E36C00A76CA6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B007B6912FC5E36C00A76CA6 /* Build configuration list for PBXNativeTarget "AstroTerminalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B007B6922FC5E36C00A76CA6 /* Debug */,
+				B007B6932FC5E36C00A76CA6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B007B6942FC5E36C00A76CA6 /* Build configuration list for PBXNativeTarget "AstroTerminalUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B007B6952FC5E36C00A76CA6 /* Debug */,
+				B007B6962FC5E36C00A76CA6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B007B6AB2FC5E6B600A76CA6 /* XCLocalSwiftPackageReference "../../Packages/AstroCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/AstroCore;
+		};
+		B007B6AE2FC5E6CD00A76CA6 /* XCLocalSwiftPackageReference "../../Packages/AstroKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/AstroKit;
+		};
+		B007B6B12FC5E6E200A76CA6 /* XCLocalSwiftPackageReference "../../Packages/AstroTerminalUI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/AstroTerminalUI;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B007B6AC2FC5E6B600A76CA6 /* AstroCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AstroCore;
+		};
+		B007B6AF2FC5E6CD00A76CA6 /* AstroKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AstroKit;
+		};
+		B007B6B22FC5E6E200A76CA6 /* AstroTerminalUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AstroTerminalUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B007B6652FC5E36A00A76CA6 /* Project object */;
+}

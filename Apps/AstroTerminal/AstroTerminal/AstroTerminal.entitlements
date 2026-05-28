@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+    AstroTerminal entitlements — cr-31.
+
+    App Sandbox is OFF because PTY-backed interactive shells need
+    tcsetpgrp(3), which the macOS sandbox blocks. Discovered during the
+    Task 05a SwiftTerm spike (2026-05-27): with sandbox enabled, zsh fails
+    immediately with `can't set tty pgrp: operation not permitted` and no
+    interactive shell ever materialises.
+
+    See docs/superpowers/tasks/00-index.md "Agent notes" for Task 05a
+    for the original investigation. The sandbox decision is recorded as
+    accepted in ADR 001 (PTY + SwiftTerm).
+
+    Hardened Runtime stays ON via build settings; it does not block PTY
+    work and gives us the runtime integrity checks (DYLD injection,
+    library validation) without sacrificing terminal functionality.
+-->
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.app-sandbox</key>
+    <false/>
+</dict>
+</plist>
