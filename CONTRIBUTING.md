@@ -1,77 +1,109 @@
 # Contributing to AstroTerminal
 
-Thank you for helping build an open, extensible macOS terminal. This project is designed for **human and agent** contributors—please read the docs before opening large PRs.
+Bug reports, feature ideas, and PRs are all welcome.
 
-## Quick links
-
-- [Architecture](docs/architecture.md)
-- [Extending (modules & commands)](docs/extending.md)
-- [Design spec](docs/superpowers/specs/2026-05-26-astro-terminal-design.md)
-- [Phase 0 tasks](docs/superpowers/tasks/00-index.md)
+Before opening a non-trivial PR, please open an Issue or Discussion first so we can agree on the approach. Small fixes (typos, obvious bugs, missing test coverage) can go straight to a PR.
 
 ## Prerequisites
 
-- macOS 14+
-- Xcode 15+ with Swift 6
-- Familiarity with Swift Package Manager
+- macOS 14 (Sonoma) or later
+- Xcode 16+ with Swift 6
+- Familiarity with Swift Package Manager helps but is not required
 
-## Getting started
+## Getting set up
 
-1. Fork and clone the repository.
-2. Build packages: `swift build` from the repo root.
-3. Open `Apps/AstroTerminal/AstroTerminal.xcodeproj` and run (**⌘R**).
-4. Run tests: `swift test`.
+```bash
+git clone https://github.com/LordPenguin11/AstroTerminal.git
+cd AstroTerminal
+open Apps/AstroTerminal/AstroTerminal.xcodeproj
+```
+
+Press `⌘R` in Xcode to run. Press `⌘U` to run tests. From the command line:
+
+```bash
+swift build
+swift test
+```
 
 ## Project structure
 
 ```
-Apps/AstroTerminal/          # macOS app (composition root)
+Apps/AstroTerminal/          # SwiftUI App + menu commands (composition root only)
 Packages/
-  AstroCore/                 # PTY, config, events (no SwiftUI)
-  AstroKit/                  # FeatureRegistry, QuickCommandEngine
-  AstroTerminalUI/           # SwiftUI shell, terminal, palette
-  AstroProject/              # Phase 1 (future)
-  AstroDiff/                 # Phase 2 (future)
-  AstroFocus/                # Phase 3 (future)
-docs/                        # Contributor documentation
+  AstroCore/                 # PTY, EventBus, ConfigService, TabManager (no UI)
+  AstroKit/                  # FeatureRegistry, QuickCommandEngine, protocols (no AppKit/SwiftUI)
+  AstroTerminalUI/           # SwiftUI shell, terminal surface, palette, themes
 ```
 
-## Dependency rules (enforced by review)
+## Layering rules (enforced by CI)
 
-1. **AstroCore** must not import SwiftUI or feature packages.
-2. **Feature packages** must not import each other—use `EventBus` in AstroCore.
-3. **Public extension API** for contributors lives in **AstroKit** only.
-4. Do not intercept `/` in the PTY (breaks vim search).
-5. New behavior should register via **FeatureRegistry**, not ad-hoc switches in the app target.
+These rules keep the modular boundaries honest. CI grep-greps every PR for violations.
 
-## Working on Phase 0 MVP
+1. **`AstroCore` imports no UI framework.** Not `SwiftUI`, not `AppKit`, not `SwiftTerm`.
+2. **`AstroKit` imports no UI framework.** Not `SwiftUI`, not `AppKit`.
+3. **The app target does not import `AstroCore` directly.** Everything goes through `AstroTerminalUI`'s `AppEnvironment` seam.
+4. **Feature packages do not import each other.** They communicate via `EventBus` events or `AstroKit` protocols.
+5. **Do not intercept `/` in the PTY.** Vim search depends on it reaching the shell.
+6. **New behavior registers through `FeatureRegistry` and `QuickCommandEngine.consume(registry)`.** No ad-hoc `switch` statements in the app target.
 
-Pick **one task** from [docs/superpowers/tasks/00-index.md](docs/superpowers/tasks/00-index.md):
+## Testing
 
-1. Set status to `in_progress`.
-2. Complete only that task’s scope.
-3. Run its **Verification** section.
-4. Set status to `done` and add a short note under **Agent notes**.
+This codebase follows **test-driven development** for non-trivial implementation work:
 
-Human review is expected after tasks **01b**, **05b**, **10**, **11**, and **18**.
+1. Write a failing test that names a single behavior.
+2. Run the test, watch it fail with a clear assertion.
+3. Write the minimum code to flip the assertion green.
+4. Run the test, confirm it passes. Refactor if helpful.
+
+Carve-outs (no test required): scene wiring, config-only changes, deletion of dead code, comment-only changes.
+
+In a PR, include the test output you observed — both the initial failure and the final green run. PRs that ship production code without any failing-test-first evidence will be asked to add it.
+
+Pre-PR checklist:
+
+```bash
+swift test --package-path Packages/AstroCore
+swift test --package-path Packages/AstroKit
+swift test --package-path Packages/AstroTerminalUI
+xcodebuild -project Apps/AstroTerminal/AstroTerminal.xcodeproj -scheme AstroTerminal -configuration Debug build
+```
+
+All four should succeed.
 
 ## Pull requests
 
-- Keep PRs focused on a single task or logical fix.
-- Include what you tested (commands, manual vim checklist if UI-related).
-- Link the task ID (e.g. `Task 09a`) in the PR description.
-- Do not add Phase 1+ features (explorer, diff, focus) during Phase 0 unless the spec is updated first.
+- Keep the PR focused on one logical change.
+- Reference the related Issue with `Fixes #N` in the PR body.
+- The PR template walks you through the test plan + boundary checks. Please fill it in.
+- If a PR touches the public Swift API of `AstroCore` or `AstroKit`, note the change explicitly — downstream feature packages depend on those surfaces.
 
 ## Code style
 
 - Follow existing Swift naming and file layout in the package you touch.
-- Prefer small, focused files over large god-objects.
-- Add unit tests for AstroCore and AstroKit logic (config, command engine, tab manager).
+- Prefer small, focused files. If a file you're editing already feels large, factor while you're there — but as a separate commit, not bundled with a behavior change.
+- Comments explain **why**, not what. Don't restate the code. Don't reference the current PR or task — those belong in the PR body.
+- Strict Swift 6 concurrency. Stateful types are `actor` or `@MainActor`-isolated. Avoid `@unchecked Sendable`.
 
-## Architecture decisions
+## Architectural decisions
 
-Significant choices go in [docs/adr/](docs/adr/) (see [ADR README](docs/adr/README.md)).
+Significant choices (new dependencies, threading model changes, scope expansions) deserve an ADR-style write-up in the PR description: what, why, what alternatives were considered.
 
-## Questions
+## Reporting bugs
 
-Open a GitHub issue for bugs or design questions. For scope, check the [design spec](docs/superpowers/specs/2026-05-26-astro-terminal-design.md) first.
+Use the [bug report issue template](.github/ISSUE_TEMPLATE/bug_report.md). Include macOS version, AstroTerminal version, and console output if relevant:
+
+```bash
+log show --predicate 'subsystem == "com.astroterminal.ui"' --last 5m
+```
+
+## Security issues
+
+If you find a security issue (e.g. arbitrary code execution via OSC escape sequences, PTY hijacking, sandbox bypass that should not exist), please report it privately to **kafka110691@gmail.com** rather than opening a public Issue. We'll coordinate disclosure.
+
+## Code of Conduct
+
+By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+By contributing you agree that your contributions will be licensed under the [MIT License](LICENSE).
