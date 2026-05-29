@@ -1,0 +1,136 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+# Until the six secrets in .github/SECRETS.md are populated, this workflow
+# will fail at the "Import Developer ID certificate" step. That's expected
+# and intentional — the workflow is committed in dormant form so it is ready
+# to run as soon as credentials land.
+
+jobs:
+  build-and-release:
+    runs-on: macos-15
+    permissions:
+      contents: write    # create the GitHub Release + upload assets
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.app
+      KEYCHAIN_PATH: ${{ runner.temp }}/build.keychain
+      KEYCHAIN_PASSWORD: ${{ secrets.MACOS_KEYCHAIN_PASSWORD }}
+      P12_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_P12_PASSWORD }}
+      APPLE_ID: ${{ secrets.NOTARYTOOL_APPLE_ID }}
+      TEAM_ID: ${{ secrets.NOTARYTOOL_TEAM_ID }}
+      APP_PASSWORD: ${{ secrets.NOTARYTOOL_APP_PASSWORD }}
+      P12_BASE64: ${{ secrets.MACOS_CERTIFICATE_P12_BASE64 }}
+      BUNDLE_ID: craftora.studio.AstroTerminal
+      APP_NAME: AstroTerminal
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract version from tag
+        id: ver
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Create temporary keychain
+        run: |
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security list-keychains -d user -s "$KEYCHAIN_PATH"
+
+      - name: Import Developer ID certificate
+        run: |
+          echo "$P12_BASE64" | base64 -d > /tmp/cert.p12
+          security import /tmp/cert.p12 \
+            -k "$KEYCHAIN_PATH" \
+            -P "$P12_PASSWORD" \
+            -T /usr/bin/codesign \
+            -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          rm /tmp/cert.p12
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
+
+      - name: Build + archive Release
+        run: |
+          xcodebuild archive \
+            -project Apps/AstroTerminal/AstroTerminal.xcodeproj \
+            -scheme AstroTerminal \
+            -configuration Release \
+            -archivePath build/AstroTerminal.xcarchive \
+            MARKETING_VERSION=${{ steps.ver.outputs.version }} \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGN_IDENTITY="Developer ID Application" \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM=$TEAM_ID \
+            OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN_PATH"
+
+      - name: Export .app
+        run: |
+          cat > /tmp/export.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>developer-id</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Developer ID Application</string>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath build/AstroTerminal.xcarchive \
+            -exportPath build/export \
+            -exportOptionsPlist /tmp/export.plist
+
+      - name: Notarize
+        run: |
+          ditto -c -k --keepParent "build/export/AstroTerminal.app" build/AstroTerminal.zip
+          xcrun notarytool submit build/AstroTerminal.zip \
+            --apple-id "$APPLE_ID" \
+            --team-id "$TEAM_ID" \
+            --password "$APP_PASSWORD" \
+            --wait
+
+      - name: Staple
+        run: |
+          xcrun stapler staple "build/export/AstroTerminal.app"
+          xcrun stapler validate "build/export/AstroTerminal.app"
+
+      - name: Build DMG
+        run: |
+          brew install create-dmg
+          create-dmg \
+            --volname "AstroTerminal" \
+            --window-pos 200 120 \
+            --window-size 600 400 \
+            --icon-size 100 \
+            --icon "AstroTerminal.app" 175 190 \
+            --hide-extension "AstroTerminal.app" \
+            --app-drop-link 425 190 \
+            "build/AstroTerminal-${{ steps.ver.outputs.version }}.dmg" \
+            "build/export/"
+
+      - name: SHA-256 checksum
+        run: |
+          cd build
+          shasum -a 256 "AstroTerminal-${{ steps.ver.outputs.version }}.dmg" > "AstroTerminal-${{ steps.ver.outputs.version }}.dmg.sha256"
+          cat "AstroTerminal-${{ steps.ver.outputs.version }}.dmg.sha256"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ steps.ver.outputs.version }}
+          files: |
+            build/AstroTerminal-${{ steps.ver.outputs.version }}.dmg
+            build/AstroTerminal-${{ steps.ver.outputs.version }}.dmg.sha256
+          generate_release_notes: true
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
+
+      - name: Cleanup keychain
+        if: always()
+        run: security delete-keychain "$KEYCHAIN_PATH" || true

@@ -123,3 +123,13 @@ jobs:
             exit 1
           fi
           echo "AstroCore is UI-free."
+
+      # Architectural guard: AstroKit must not import UI frameworks per
+      # CLAUDE.md §2.2 and CONTRIBUTING.md layering rules.
+      - name: Guard — AstroKit stays UI-free
+        run: |
+          if grep -rnE '^[[:space:]]*import[[:space:]]+(SwiftUI|AppKit)\b' Packages/AstroKit/Sources; then
+            echo "::error::AstroKit must not import SwiftUI or AppKit. See CLAUDE.md §2.2."
+            exit 1
+          fi
+          echo "AstroKit is UI-free."
